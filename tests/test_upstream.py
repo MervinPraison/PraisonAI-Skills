@@ -259,8 +259,10 @@ class UpstreamTests(unittest.TestCase):
             "GIT_CONFIG_KEY_0": "protocol.file.allow",
             "GIT_CONFIG_VALUE_0": "never",
         }
+        # Windows normalizes os.environ keys to uppercase.
+        proxy_key = "HTTPS_PROXY" if os.name == "nt" else "https_proxy"
         network = {
-            "https_proxy": "http://proxy.example.invalid:8080",
+            proxy_key: "http://proxy.example.invalid:8080",
             "SSL_CERT_FILE": str(self.root / "ca.pem"),
         }
         with patch.dict(os.environ, {**poisoned, **network}):

@@ -1,10 +1,14 @@
+import hashlib
+import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from tools.skills import ROOT, build, check, check_skill
+from tools.references import load_references
 
 
 class SkillsTests(unittest.TestCase):
@@ -19,10 +23,20 @@ class SkillsTests(unittest.TestCase):
         skills = check(ROOT)
         self.assertGreaterEqual(len(skills), 2)
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
-            build(ROOT, Path(first))
-            build(ROOT, Path(second))
+            with patch("subprocess.run", side_effect=AssertionError("offline build must not run Git")):
+                build(ROOT, Path(first))
+                build(ROOT, Path(second))
+            index = json.loads((Path(first) / "references.json").read_text(encoding="utf-8"))
+            self.assertEqual(index["schema_version"], 1)
+            self.assertEqual({item["id"] for item in index["references"]}, set(load_references(ROOT)))
+            self.assertEqual(
+                {path.stem for path in Path(first).glob("*.zip")}, {folder.name for folder in skills}
+            )
             for path in Path(first).iterdir():
                 self.assertEqual(path.read_bytes(), (Path(second) / path.name).read_bytes())
+                if path.name != "SHA256SUMS":
+                    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+                    self.assertIn(f"{checksum}  {path.name}", (Path(first) / "SHA256SUMS").read_text())
                 if path.suffix == ".zip":
                     with ZipFile(path) as archive:
                         self.assertIn("SKILL.md", archive.namelist())

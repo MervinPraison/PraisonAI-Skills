@@ -10,6 +10,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 import yaml
 from markdown_it import MarkdownIt
 
+from .references import load_references, reference_index
+
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---[ \t]*\n(.+)\Z", re.DOTALL)
@@ -30,19 +32,15 @@ class UniqueLoader(yaml.SafeLoader):
         return result
 
 
-def check_skill(folder):
-    """Return the validated archive inventory, including the bundled license."""
-    if folder.is_symlink():
-        raise ValueError(f"{folder}: skill folders must be real directories")
-    check_filename(folder)
-    skill_file = folder / "SKILL.md"
-    if skill_file.is_symlink() or not any(path.name == "SKILL.md" and path.is_file() for path in folder.iterdir()):
-        raise ValueError(f"{skill_file}: expected a regular file named SKILL.md")
-    match = FRONTMATTER.match(skill_file.read_text(encoding="utf-8"))
+def parse_frontmatter(text, skill_file, expected_name):
+    match = FRONTMATTER.match(text)
     if not match:
         raise ValueError(f"{skill_file}: expected YAML frontmatter and instructions")
 
-    metadata = yaml.load(match[1], Loader=UniqueLoader)
+    try:
+        metadata = yaml.load(match[1], Loader=UniqueLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{skill_file}: invalid YAML frontmatter") from exc
     if not isinstance(metadata, dict):
         raise ValueError(f"{skill_file}: frontmatter must be a mapping")
     allowed = {"name", "description", "license", "compatibility", "metadata"}
@@ -50,7 +48,7 @@ def check_skill(folder):
     if unexpected:
         raise ValueError(f"{skill_file}: unsupported fields {', '.join(sorted(unexpected))}")
     name = metadata.get("name")
-    if name != folder.name or len(name) > 64 or not SLUG.fullmatch(name):
+    if name != expected_name or len(name) > 64 or not SLUG.fullmatch(name):
         raise ValueError(f"{skill_file}: name must match the lowercase hyphenated folder name")
     for field, limit in (("description", 1024), ("compatibility", 500), ("license", None)):
         if field not in metadata and field != "description":
@@ -65,6 +63,18 @@ def check_skill(folder):
         raise ValueError(f"{skill_file}: metadata must contain portable string values")
     if not match[2].strip():
         raise ValueError(f"{skill_file}: instructions are empty")
+    return metadata, match[2]
+
+
+def check_skill(folder):
+    """Return the validated archive inventory, including the bundled license."""
+    if folder.is_symlink():
+        raise ValueError(f"{folder}: skill folders must be real directories")
+    check_filename(folder)
+    skill_file = folder / "SKILL.md"
+    if skill_file.is_symlink() or not any(path.name == "SKILL.md" and path.is_file() for path in folder.iterdir()):
+        raise ValueError(f"{skill_file}: expected a regular file named SKILL.md")
+    metadata, instructions = parse_frontmatter(skill_file.read_text(encoding="utf-8"), skill_file, folder.name)
 
     seen = set()
     members = {}
@@ -92,7 +102,7 @@ def check_skill(folder):
 
     for path in members.values():
         if path is not None and path.suffix.lower() == ".md":
-            text = match[2] if path == skill_file else path.read_text(encoding="utf-8")
+            text = instructions if path == skill_file else path.read_text(encoding="utf-8")
             validate_links(folder, path, text, members)
     return members
 
@@ -149,10 +159,12 @@ def check(root):
 
 def build(root, output):
     skills = check(root)
+    references = reference_index(load_references(root))
     license_text = (root / "LICENSE").read_bytes()
-    if output.resolve().is_relative_to((root / "skills").resolve()):
-        raise ValueError("Build output must be outside the skills source directory")
-    expected = {"SHA256SUMS", *(f"{folder.name}.zip" for folder in skills)}
+    target = output.resolve()
+    if any(target.is_relative_to((root / directory).resolve()) for directory in ("skills", "upstreams")):
+        raise ValueError("Build output must be outside the skills and upstreams source directories")
+    expected = {"SHA256SUMS", "references.json", *(f"{folder.name}.zip" for folder in skills)}
     if output.exists() and any(
         item.name not in expected or item.is_symlink() or not item.is_file() for item in output.iterdir()
     ):
@@ -165,6 +177,8 @@ def build(root, output):
             for name, path in members.items():
                 write_member(archive, name, license_text if path is None else path.read_bytes())
         checksums.append(f"{hashlib.sha256(zip_path.read_bytes()).hexdigest()}  {zip_path.name}")
+    (output / "references.json").write_bytes(references)
+    checksums.append(f"{hashlib.sha256(references).hexdigest()}  references.json")
     (output / "SHA256SUMS").write_bytes(("\n".join(checksums) + "\n").encode())
     return len(skills)
 
@@ -183,7 +197,12 @@ def main():
     commands.add_parser("build").add_argument("--output", type=Path, default=Path("dist"))
     args = parser.parse_args()
     try:
-        count = len(check(ROOT)) if args.command == "check" else build(ROOT, args.output)
+        if args.command == "check":
+            count = len(check(ROOT))
+            references = load_references(ROOT)
+            print(f"{len(references)} upstream reference(s) validated.")
+        else:
+            count = build(ROOT, args.output)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"Skills: {exc}", file=sys.stderr)
         return 1

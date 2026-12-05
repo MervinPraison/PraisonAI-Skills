@@ -1,0 +1,12 @@
+{
+  "id": "test-driven-development",
+  "title": "Test-Driven Development",
+  "description": "Write a failing test, make it pass with a small code change, then refactor with the tests in place.",
+  "repository": "obra/superpowers",
+  "path": "skills/test-driven-development",
+  "skill_name": "test-driven-development",
+  "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

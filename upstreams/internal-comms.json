@@ -1,0 +1,12 @@
+{
+  "id": "internal-comms",
+  "title": "Internal Communications",
+  "description": "Draft status reports, newsletters, FAQs, and team updates using example formats.",
+  "repository": "anthropics/skills",
+  "path": "skills/internal-comms",
+  "skill_name": "internal-comms",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "skills/internal-comms/LICENSE.txt"
+}

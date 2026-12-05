@@ -1,0 +1,12 @@
+{
+  "id": "react-best-practices",
+  "title": "Vercel React Best Practices",
+  "description": "Find performance guidance for React and Next.js components, data fetching, and bundle sizes.",
+  "repository": "vercel-labs/agent-skills",
+  "path": "skills/react-best-practices",
+  "skill_name": "vercel-react-best-practices",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "README.md"
+}

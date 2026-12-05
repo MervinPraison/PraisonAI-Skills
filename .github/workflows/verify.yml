@@ -77,6 +77,6 @@ jobs:
           test "$tagged_commit" = "$(git rev-parse HEAD)"
           test "$tagged_commit" = "$(git rev-parse "$GITHUB_SHA^{commit}")"
           git merge-base --is-ancestor "$tagged_commit" origin/main
-          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes dist/*.zip dist/SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes dist/*.zip dist/references.json dist/SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,12 @@
+{
+  "id": "verification-before-completion",
+  "title": "Verification Before Completion",
+  "description": "Run the project's checks and confirm their results before reporting a change as complete.",
+  "repository": "obra/superpowers",
+  "path": "skills/verification-before-completion",
+  "skill_name": "verification-before-completion",
+  "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

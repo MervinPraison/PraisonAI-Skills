@@ -13,3 +13,16 @@ Each check ran in an isolated profile on 2026-12-05.
 | Hermes Agent `0.23.6` | Discovered both release skills in the home skills directory and in a trusted Git project with `.agents/skills/`. |
 
 Model activation, GUI checks, and sign-in flows remain pending.
+
+## Upstream provider checks
+
+On 2026-12-05, all eight catalog references were staged from their exact GitHub revisions. The live `status --all` run returned `current` for all eight. The offline Git fixture tests cover changed skill and license data, unrelated commits, missing paths, and a full-catalog check that reports partial failures.
+
+| Host | Verified from a staged upstream folder |
+| --- | --- |
+| PraisonAI `4.8.7` / Code `0.2.6` | Installed and discovered all eight catalog skills through the CLI and SDK in an isolated profile. Every installed file matched its staged bytes. |
+| Gemini CLI `0.72.0` | Listed Documentation Writer and Vercel React Best Practices as enabled in an isolated trusted project. |
+| OpenClaw `2026.12.3` | Installed Documentation Writer and Web Interface Guidelines locally and listed both as eligible. Live Gateway refresh requires a configured local profile. |
+| Hermes Agent `0.23.6` | Listed Documentation Writer and Web Interface Guidelines as enabled after the isolated Git project was trusted. |
+
+These checks covered staging, generation of the metadata index, and native installation or discovery. Model activation and the optional GitHub CLI preview installer remain unverified.

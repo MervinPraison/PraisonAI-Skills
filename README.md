@@ -2,6 +2,12 @@
 
 A skill is a small folder that teaches an AI assistant how to do a job. Its `SKILL.md` describes when to use it and gives the assistant steps to follow. The starter skills work with text you provide.
 
+## Find an upstream skill
+
+Browse the [upstream references](upstreams/) to find skills for writing docs, reviewing code, checking test results, drafting internal updates, and working with React. Each record identifies the original publisher, the exact skill to review, and its pinned revision. Use the [upstream skills guide](docs/upstream-skills.md) to check for changes, stage a selected folder, and install it in your assistant.
+
+## PraisonAI starters
+
 | Skill | Try asking |
 | --- | --- |
 | [Triage a test failure](skills/triage-test-failure/SKILL.md) | “Here is my test output. What failed and what should I check first?” |

@@ -1,0 +1,12 @@
+{
+  "id": "web-design-guidelines",
+  "title": "Web Interface Guidelines",
+  "description": "Review interface code for accessibility and usability against Vercel's bundled guideline snapshot.",
+  "repository": "vercel-labs/agent-skills",
+  "path": "skills/web-design-guidelines",
+  "skill_name": "web-design-guidelines",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "README.md"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "documentation-writer",
+  "title": "Documentation Writer",
+  "description": "Turn supplied product facts into tutorials, how-to guides, reference material, or explanations.",
+  "repository": "github/awesome-copilot",
+  "path": "skills/documentation-writer",
+  "skill_name": "documentation-writer",
+  "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

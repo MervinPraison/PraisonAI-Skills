@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,13 @@ from tools.skills import ROOT, build, check, check_skill
 
 
 class SkillsTests(unittest.TestCase):
+    def write_skill(self, folder, body, license_field=""):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "SKILL.md").write_text(
+            f"---\nname: {folder.name}\ndescription: Example\n{license_field}---\n{body}\n",
+            encoding="utf-8",
+        )
+
     def test_real_catalog_and_reproducible_archives(self):
         skills = check(ROOT)
         self.assertGreaterEqual(len(skills), 2)
@@ -45,3 +53,57 @@ class SkillsTests(unittest.TestCase):
             file.write_text(header + "allowed-tools: Read\n---\nInstructions.\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "allowed-tools"):
                 check_skill(folder)
+
+    def test_validates_commonmark_links_in_packaged_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory) / "example"
+            self.write_skill(folder, '[Read][note]\n\n[note]: <A note.md> "Title"\n\n```md\n[example](missing.md)\n```')
+            (folder / "A note.md").write_text("Reference text.", encoding="utf-8")
+            self.assertIn("A note.md", check_skill(folder))
+            (folder / "A note.md").unlink()
+            with self.assertRaisesRegex(ValueError, "missing or outside"):
+                check_skill(folder)
+            self.write_skill(folder, '![Example](missing.png "Example title")')
+            with self.assertRaisesRegex(ValueError, "missing or outside"):
+                check_skill(folder)
+            (folder / "empty").mkdir()
+            self.write_skill(folder, "[Empty](empty/)")
+            with self.assertRaisesRegex(ValueError, "missing or outside"):
+                check_skill(folder)
+
+    def test_build_validates_the_final_license_and_member_names(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "example"
+            self.write_skill(folder, "Example.")
+            (folder / "license").write_text("Example license.", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "matching case"):
+                check_skill(folder)
+            (folder / "license").unlink()
+            self.write_skill(folder, "Example.", "license: Apache-2.0\n")
+            with self.assertRaisesRegex(ValueError, "bundle a license"):
+                check_skill(folder)
+            (folder / "LICENSE.txt").write_text("License from this skill.", encoding="utf-8")
+            self.assertEqual(set(check_skill(folder)), {"SKILL.md", "LICENSE.txt"})
+            if os.name != "nt":
+                (folder / "con.txt").touch()
+                with self.assertRaisesRegex(ValueError, "incompatible with Windows"):
+                    check_skill(folder)
+
+    def test_stale_build_does_not_overwrite_previous_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "skills" / "example"
+            self.write_skill(folder, "Example.")
+            (root / "LICENSE").write_text("License.", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "outside the skills"):
+                build(root, root / "skills" / "out")
+            output = root / "dist"
+            build(root, output)
+            old_checksums = (output / "SHA256SUMS").read_bytes()
+            self.write_skill(root / "skills" / "another", "Another example.")
+            (folder / "SKILL.md").unlink()
+            folder.rmdir()
+            with self.assertRaisesRegex(ValueError, "stale"):
+                build(root, output)
+            self.assertEqual((output / "SHA256SUMS").read_bytes(), old_checksums)

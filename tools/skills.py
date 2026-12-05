@@ -8,11 +8,15 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 import yaml
+from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---[ \t]*\n(.+)\Z", re.DOTALL)
-LINK = re.compile(r"\[[^]\n]*\]\(([^)\s]+)\)")
+WINDOWS_DEVICE = re.compile(r"con|prn|aux|nul|(?:com|lpt)[1-9¹²³]", re.IGNORECASE)
+MARKDOWN = MarkdownIt("commonmark", {"html": False})
+# Inspect destinations even if the renderer would decline to render them.
+MARKDOWN.validateLink = lambda _target: True
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -27,11 +31,13 @@ class UniqueLoader(yaml.SafeLoader):
 
 
 def check_skill(folder):
+    """Return the validated archive inventory, including the bundled license."""
     if folder.is_symlink():
         raise ValueError(f"{folder}: skill folders must be real directories")
+    check_filename(folder)
     skill_file = folder / "SKILL.md"
-    if skill_file.is_symlink():
-        raise ValueError(f"{skill_file}: symbolic links are not allowed")
+    if skill_file.is_symlink() or not any(path.name == "SKILL.md" and path.is_file() for path in folder.iterdir()):
+        raise ValueError(f"{skill_file}: expected a regular file named SKILL.md")
     match = FRONTMATTER.match(skill_file.read_text(encoding="utf-8"))
     if not match:
         raise ValueError(f"{skill_file}: expected YAML frontmatter and instructions")
@@ -61,23 +67,58 @@ def check_skill(folder):
         raise ValueError(f"{skill_file}: instructions are empty")
 
     seen = set()
-    files = []
+    members = {}
     for path in sorted(folder.rglob("*")):
+        check_filename(path)
         relative = path.relative_to(folder).as_posix()
         if path.is_symlink() or relative.casefold() in seen:
             raise ValueError(f"{path}: symbolic link or case-insensitive filename collision")
         seen.add(relative.casefold())
         if path.is_file():
-            files.append(path)
-            if path.suffix.lower() == ".md":
-                validate_links(folder, path)
+            members[relative] = path
         elif not path.is_dir():
             raise ValueError(f"{path}: expected a normal file or directory")
-    return files
+
+    declaration = metadata.get("license", "MIT")
+    has_license = declaration in members or any(
+        member in members for member in ("LICENSE", "LICENSE.txt", "LICENSE.md")
+    )
+    if not has_license:
+        if declaration != "MIT":
+            raise ValueError(f"{skill_file}: bundle a license file for {declaration}")
+        if "license" in seen:
+            raise ValueError(f"{folder}: name the bundled file LICENSE with matching case")
+        members["LICENSE"] = None
+
+    for path in members.values():
+        if path is not None and path.suffix.lower() == ".md":
+            text = match[2] if path == skill_file else path.read_text(encoding="utf-8")
+            validate_links(folder, path, text, members)
+    return members
 
 
-def validate_links(folder, document):
-    for target in LINK.findall(document.read_text(encoding="utf-8")):
+def check_filename(path):
+    name = path.name
+    if (
+        name.endswith((" ", "."))
+        or WINDOWS_DEVICE.fullmatch(name.split(".", 1)[0])
+        or any(char in '<>:"\\|?*' or ord(char) < 32 for char in name)
+    ):
+        raise ValueError(f"{path}: filename is incompatible with Windows")
+
+
+def link_destinations(tokens):
+    for token in tokens:
+        if token.type == "link_open":
+            yield token.attrGet("href")
+        elif token.type == "image":
+            yield token.attrGet("src")
+        if token.children:
+            yield from link_destinations(token.children)
+
+
+def validate_links(folder, document, text, members):
+    for target in link_destinations(MARKDOWN.parse(text)):
         link = urlsplit(target)
         if link.scheme in {"https", "http", "mailto"} or (not link.path and link.fragment):
             continue
@@ -86,12 +127,21 @@ def validate_links(folder, document):
         if link.scheme or link.netloc or path.is_absolute() or "\\" in relative:
             raise ValueError(f"{document}: invalid link {target}")
         resolved = (document.parent / relative).resolve()
-        if not resolved.is_relative_to(folder.resolve()) or not resolved.exists():
+        root = folder.resolve()
+        if not resolved.is_relative_to(root):
+            raise ValueError(f"{document}: link is missing or outside the skill: {target}")
+        name = resolved.relative_to(root).as_posix()
+        if name != "." and name not in members and not any(
+            member.startswith(name + "/") for member in members
+        ):
             raise ValueError(f"{document}: link is missing or outside the skill: {target}")
 
 
 def check(root):
-    folders = sorted(path for path in (root / "skills").iterdir() if path.is_dir() or path.is_symlink())
+    source = root / "skills"
+    if source.is_symlink():
+        raise ValueError(f"{source}: expected a real directory")
+    folders = sorted(path for path in source.iterdir() if path.is_dir() or path.is_symlink())
     if not folders:
         raise ValueError("Add at least one skill under skills/")
     return {folder: check_skill(folder) for folder in folders}
@@ -100,15 +150,20 @@ def check(root):
 def build(root, output):
     skills = check(root)
     license_text = (root / "LICENSE").read_bytes()
+    if output.resolve().is_relative_to((root / "skills").resolve()):
+        raise ValueError("Build output must be outside the skills source directory")
+    expected = {"SHA256SUMS", *(f"{folder.name}.zip" for folder in skills)}
+    if output.exists() and any(
+        item.name not in expected or item.is_symlink() or not item.is_file() for item in output.iterdir()
+    ):
+        raise ValueError(f"{output}: use an output directory without stale or unexpected files")
     output.mkdir(parents=True, exist_ok=True)
     checksums = []
-    for folder, files in skills.items():
+    for folder, members in skills.items():
         zip_path = output / f"{folder.name}.zip"
         with ZipFile(zip_path, "w") as archive:
-            for path in files:
-                write_member(archive, path.relative_to(folder).as_posix(), path.read_bytes())
-            if not (folder / "LICENSE").is_file():
-                write_member(archive, "LICENSE", license_text)
+            for name, path in members.items():
+                write_member(archive, name, license_text if path is None else path.read_bytes())
         checksums.append(f"{hashlib.sha256(zip_path.read_bytes()).hexdigest()}  {zip_path.name}")
     (output / "SHA256SUMS").write_bytes(("\n".join(checksums) + "\n").encode())
     return len(skills)

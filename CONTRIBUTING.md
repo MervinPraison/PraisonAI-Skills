@@ -15,3 +15,7 @@ python -m tools.skills build --output dist
 ```
 
 The builder places each skill in its own ZIP. Each ZIP has `SKILL.md` at its root for clients that upload a single skill. Extract it under the matching folder name for clients that discover folders. `dist/SHA256SUMS` lists the archive hashes. A release pairs the files with the tagged source commit.
+
+Default and MIT skills use the repository license when a skill has no license file. For another license, bundle `LICENSE`, `LICENSE.txt`, or `LICENSE.md`, or refer to the bundled filename in the `license` field. Keep filenames portable across operating systems. Optional scripts should document an explicit interpreter command because ZIP extraction gives files regular read/write permissions.
+
+Build outside the source tree. If you remove or rename a skill, use a fresh output folder such as `--output dist-next` to avoid mixing old and new archives.

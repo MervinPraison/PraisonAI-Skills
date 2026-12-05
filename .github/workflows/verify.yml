@@ -26,9 +26,30 @@ jobs:
       - run: python -m tools.skills check
       - run: python -m unittest discover -s tests -v
       - run: python -m tools.skills build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checksums-${{ matrix.os }}-${{ matrix.python }}
+          path: dist/SHA256SUMS
+          if-no-files-found: error
+  compare:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checksums-*
+          path: verification
+      - name: Compare the six build manifests
+        shell: bash
+        run: |
+          manifests=(verification/checksums-*/SHA256SUMS)
+          test "${#manifests[@]}" -eq 6
+          for manifest in "${manifests[@]}"; do
+            cmp "$manifest" verification/checksums-ubuntu-latest-3.12/SHA256SUMS
+          done
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: verify
+    needs: compare
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -36,11 +57,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: checksums-ubuntu-latest-3.12
+          path: verification
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m tools.skills build
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes dist/*.zip dist/SHA256SUMS
+      - name: Verify and publish the tagged artifacts
+        shell: bash
+        run: |
+          cmp dist/SHA256SUMS verification/SHA256SUMS
+          tag_ref="refs/tags/$GITHUB_REF_NAME"
+          git fetch --force origin "$tag_ref:$tag_ref"
+          tagged_commit="$(git rev-parse "$tag_ref^{commit}")"
+          test "$tagged_commit" = "$(git rev-parse HEAD)"
+          test "$tagged_commit" = "$(git rev-parse "$GITHUB_SHA^{commit}")"
+          git merge-base --is-ancestor "$tagged_commit" origin/main
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes dist/*.zip dist/SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}

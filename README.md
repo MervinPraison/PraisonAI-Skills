@@ -9,11 +9,11 @@ A skill is a small folder that teaches an AI assistant how to do a job. Its `SKI
 
 ## Install one skill
 
-1. Choose a skill above and download its folder from a tagged release. Keep `SKILL.md` and any supporting files together.
-2. Put the folder in the location for your assistant in [Install by platform](docs/install.md).
+1. Download the skill ZIP from [Releases](https://github.com/MervinPraison/PraisonAI-Skills/releases/latest). For example, choose `triage-test-failure.zip`.
+2. Extract it into a folder named `triage-test-failure` so you have `triage-test-failure/SKILL.md`. Keep the other extracted files in the same folder and move it to the location for your assistant in [Install by platform](docs/install.md).
 3. Start a new chat or reload skills as your assistant requires. Ask it to use the skill and try the example above.
 
-For PraisonAI, use `praisonai skills install ./triage-test-failure` with the extracted folder and `praisonai skills reload` to check discovery. Whole-repo sync of the `skills/` layout requires the PraisonAI release that adds collection support.
+For PraisonAI, open a terminal in the directory containing the extracted folder. Run `praisonai skills install ./triage-test-failure`, then `praisonai skills reload` to check discovery. Whole-repo sync of the `skills/` layout is in the [PraisonAI integration PR](https://github.com/MervinPraison/PraisonAI/pull/7085).
 
 To roll back a manual install, replace the same folder with the folder from a prior release. Use one update method for each installed copy.
 

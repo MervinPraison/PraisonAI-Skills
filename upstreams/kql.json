@@ -1,0 +1,12 @@
+{
+  "id": "kql",
+  "title": "Kusto Query Language",
+  "description": "Draft and review KQL for aggregations, time-series data, and joins. Running queries requires an authorized Kusto-compatible service.",
+  "repository": "microsoft/skills",
+  "path": ".github/skills/kql",
+  "skill_name": "kql",
+  "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

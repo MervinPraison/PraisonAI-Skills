@@ -1,0 +1,12 @@
+{
+  "id": "marimo-notebook",
+  "title": "marimo Notebooks",
+  "description": "Build reproducible reactive Python notebooks for interactive data analysis, SQL, and charts with marimo.",
+  "repository": "marimo-team/skills",
+  "path": "skills/marimo-notebook",
+  "skill_name": "marimo-notebook",
+  "commit": "d5783f16066d6b05576e8a8637466c11f2433734",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE"
+}

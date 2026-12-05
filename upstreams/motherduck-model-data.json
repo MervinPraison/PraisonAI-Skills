@@ -1,0 +1,12 @@
+{
+  "id": "motherduck-model-data",
+  "title": "MotherDuck Data Modeling",
+  "description": "Plan analytics tables and reusable metrics from supplied schemas. Executing the plan requires a configured MotherDuck connection.",
+  "repository": "motherduckdb/agent-skills",
+  "path": "skills/motherduck-model-data",
+  "skill_name": "motherduck-model-data",
+  "commit": "988c6a648d51aefc4adce23588cc63c36d530788",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

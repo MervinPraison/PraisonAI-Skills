@@ -1,0 +1,12 @@
+{
+  "id": "ab-testing",
+  "title": "A/B Testing",
+  "description": "Design and evaluate experiments with a clear hypothesis, primary metric, sample size, and decision rule.",
+  "repository": "coreyhaines31/marketingskills",
+  "path": "skills/ab-testing",
+  "skill_name": "ab-testing",
+  "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

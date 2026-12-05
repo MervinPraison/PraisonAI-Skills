@@ -1,0 +1,12 @@
+{
+  "id": "pandas-pro",
+  "title": "pandas Data Analysis",
+  "description": "Clean and analyze tabular data with pandas using reliable joins, grouped calculations, date handling, and reproducible checks.",
+  "repository": "Jeffallan/claude-skills",
+  "path": "plugin/skills/pandas-pro",
+  "skill_name": "pandas-pro",
+  "commit": "e03fbee5ab93d4172dedad0019211b9ca9af5ed2",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "plugin/LICENSE"
+}

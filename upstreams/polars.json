@@ -1,0 +1,12 @@
+{
+  "id": "polars",
+  "title": "Polars Data Analysis",
+  "description": "Analyze DataFrames and local CSV, Parquet, or NDJSON with lazy scans, expressions, joins, and efficient aggregations.",
+  "repository": "polars-inc/skills",
+  "path": "skills/polars",
+  "skill_name": "polars",
+  "commit": "2a54e745c96793b10e4db3031af868a507b72d7c",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

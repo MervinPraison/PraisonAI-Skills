@@ -1,0 +1,12 @@
+{
+  "id": "data-narrative-builder",
+  "title": "Data Narrative Builder",
+  "description": "Turn verified analysis findings into a concise stakeholder report or presentation supported by evidence.",
+  "repository": "nimrodfisher/data-analytics-skills",
+  "path": "04-data-storytelling-visualization/data-narrative-builder",
+  "skill_name": "data-narrative-builder",
+  "commit": "9449d363e1ae43cf1706c73bebc16774e339c427",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

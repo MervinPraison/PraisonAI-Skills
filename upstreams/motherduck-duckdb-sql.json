@@ -1,0 +1,12 @@
+{
+  "id": "motherduck-duckdb-sql",
+  "title": "DuckDB SQL Reference",
+  "description": "Write and review analytical DuckDB SQL, including file readers, grouping, joins, and window functions.",
+  "repository": "motherduckdb/agent-skills",
+  "path": "skills/motherduck-duckdb-sql",
+  "skill_name": "motherduck-duckdb-sql",
+  "commit": "988c6a648d51aefc4adce23588cc63c36d530788",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "viz-critique-pro-studio",
+  "title": "Tableau Visualization Critique",
+  "description": "Review a supplied dashboard screenshot for clarity, visual hierarchy, accessibility, and chart choices.",
+  "repository": "tableau/tableau-ai-utilities",
+  "path": "tableau-studio-skills/tableau-agent/build-and-design/viz-critique-pro-studio",
+  "skill_name": "viz-critique-pro-studio",
+  "commit": "d208bf0e13f6e99e08460f628adc1a424544e161",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE.txt"
+}

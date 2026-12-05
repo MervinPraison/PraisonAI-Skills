@@ -1,0 +1,12 @@
+{
+  "id": "dashboard-specification",
+  "title": "Dashboard Specification",
+  "description": "Plan a dashboard around its users, key metrics, data sources, filters, and decisions before implementation.",
+  "repository": "nimrodfisher/data-analytics-skills",
+  "path": "04-data-storytelling-visualization/dashboard-specification",
+  "skill_name": "dashboard-specification",
+  "commit": "9449d363e1ae43cf1706c73bebc16774e339c427",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

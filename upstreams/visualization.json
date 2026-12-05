@@ -1,0 +1,12 @@
+{
+  "id": "visualization",
+  "title": "Plotly Data Visualization",
+  "description": "Choose chart types and create consistent, publication-quality Plotly visualizations from analysis data.",
+  "repository": "atlassian-labs/data-visualization-skill",
+  "path": "skills/visualization",
+  "skill_name": "visualization",
+  "commit": "d8afff42a2104ae112b05701ed8915522d11be72",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE"
+}

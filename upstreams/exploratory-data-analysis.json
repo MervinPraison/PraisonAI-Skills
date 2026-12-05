@@ -1,0 +1,12 @@
+{
+  "id": "exploratory-data-analysis",
+  "title": "Exploratory Data Analysis for Modeling",
+  "description": "Profile an unfamiliar dataset before modeling, including distributions, missingness, target balance, and leakage checks.",
+  "repository": "param087/agent-ml-skills",
+  "path": "skills/exploratory-data-analysis",
+  "skill_name": "exploratory-data-analysis",
+  "commit": "576ed92fcd2e820accac5ede6bd17171ffc5aa47",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

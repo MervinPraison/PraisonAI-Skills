@@ -1,0 +1,12 @@
+{
+  "id": "xlsx-author",
+  "title": "Excel Workbook Authoring",
+  "description": "Export results to an Excel workbook with separate input, formula, and validation sheets using Python and openpyxl.",
+  "repository": "anthropics/financial-services",
+  "path": "plugins/agent-plugins/pitch-agent/skills/xlsx-author",
+  "skill_name": "xlsx-author",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE"
+}

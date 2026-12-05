@@ -1,0 +1,13 @@
+event_id,event_date,region,status,net_amount
+E01,2026-01-01,West,completed,120.00
+E02,2026-01-05,West,completed,80.00
+E02,2026-01-05,West,completed,80.00
+E03,2026-01-07,East,completed,200.00
+E04,2026-01-09,East,refunded,-20.00
+E05,2026-01-10,West,completed,
+E06,2026-02-01,West,completed,150.00
+E07,2026-02-03,West,completed,50.00
+E08,2026-02-07,East,completed,150.00
+E09,2026-02-11,East,completed,0.00
+E10,2026-02-12,East,pending,100.00
+E11,2026-02-17,,completed,30.00

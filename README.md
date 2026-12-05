@@ -4,7 +4,7 @@ A skill is a small folder that teaches an AI assistant how to do a job. Its `SKI
 
 ## Find an upstream skill
 
-Browse the [upstream references](upstreams/) for skills covering product planning, writing, design, web and mobile development, testing, databases, and .NET. Each record identifies the original publisher, the exact skill to review, and its pinned revision. From this checkout, run `python -m tools.references list --search postgres` to find matching skills. The [upstream skills guide](docs/upstream-skills.md) explains how to review a skill and install it in your assistant.
+Browse the [upstream references](upstreams/) for skills covering product planning, writing, design, development, testing, and data analysis. Each record identifies the original publisher, the exact skill to review, and its pinned revision. From this checkout, run `python -m tools.references list --search pandas` to find matching skills. See the [data analysis guide](docs/data-analysis.md) for help choosing a skill and the [upstream skills guide](docs/upstream-skills.md) for installation.
 
 ## PraisonAI starters
 
@@ -12,6 +12,7 @@ Browse the [upstream references](upstreams/) for skills covering product plannin
 | --- | --- |
 | [Triage a test failure](skills/triage-test-failure/SKILL.md) | “Here is my test output. What failed and what should I check first?” |
 | [Answer from docs](skills/answer-from-docs/SKILL.md) | “Use these docs to explain how to configure retries. Cite what you used.” |
+| [Analyze data with agents](skills/analyze-data-with-agents/SKILL.md) | “Compare recorded revenue by region and ask for a separate calculation to check the totals.” |
 
 ## Install one skill
 

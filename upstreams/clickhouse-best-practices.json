@@ -1,0 +1,12 @@
+{
+  "id": "clickhouse-best-practices",
+  "title": "ClickHouse Best Practices",
+  "description": "Review ClickHouse analytical queries and table designs for appropriate data types, ordering keys, and efficient joins and inserts.",
+  "repository": "ClickHouse/agent-skills",
+  "path": "skills/clickhouse-best-practices",
+  "skill_name": "clickhouse-best-practices",
+  "commit": "0d6915c5bfff79282e40e424394e9691cafd488d",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "LICENSE"
+}

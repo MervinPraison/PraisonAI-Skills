@@ -1,0 +1,12 @@
+{
+  "id": "csv-workbench",
+  "title": "CSV Workbench",
+  "description": "Inspect CSV schemas and calculate concise tabular summaries using Python's standard library. The upstream example expects files under /mnt/data.",
+  "repository": "openai/openai-agents-python",
+  "path": "examples/tools/skills/csv-workbench",
+  "skill_name": "csv-workbench",
+  "commit": "965a50b0a0889c6e8907001a5dff6b0bb68aa167",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

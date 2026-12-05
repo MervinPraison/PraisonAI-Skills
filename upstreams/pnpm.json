@@ -1,0 +1,12 @@
+{
+  "id": "pnpm",
+  "title": "pnpm Workspaces",
+  "description": "Configure pnpm workspaces, shared dependency versions, patches, and CI.",
+  "repository": "antfu/skills",
+  "path": "skills/pnpm",
+  "skill_name": "pnpm",
+  "commit": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE.md"
+}

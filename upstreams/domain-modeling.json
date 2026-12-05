@@ -1,0 +1,12 @@
+{
+  "id": "domain-modeling",
+  "title": "Domain Modeling",
+  "description": "Clarify a project's domain terms and record glossary entries and decisions for the owning context.",
+  "repository": "mattpocock/skills",
+  "path": "skills/engineering/domain-modeling",
+  "skill_name": "domain-modeling",
+  "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

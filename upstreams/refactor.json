@@ -1,0 +1,12 @@
+{
+  "id": "refactor",
+  "title": "Refactor Existing Code",
+  "description": "Plan and verify a focused refactor using the project's existing behavior and tests.",
+  "repository": "github/awesome-copilot",
+  "path": "skills/refactor",
+  "skill_name": "refactor",
+  "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

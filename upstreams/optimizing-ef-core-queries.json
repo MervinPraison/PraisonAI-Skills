@@ -1,0 +1,12 @@
+{
+  "id": "optimizing-ef-core-queries",
+  "title": "Optimize EF Core Queries",
+  "description": "Improve Entity Framework Core query shapes, tracking choices, and round-trip behavior in an existing project.",
+  "repository": "dotnet/skills",
+  "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+  "skill_name": "optimizing-ef-core-queries",
+  "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

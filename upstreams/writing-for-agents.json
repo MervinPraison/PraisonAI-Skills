@@ -1,0 +1,12 @@
+{
+  "id": "writing-for-agents",
+  "title": "Writing for Agents",
+  "description": "Write clear agent instructions, skill documentation, and pointers that are easy to maintain.",
+  "repository": "mattpocock/skills",
+  "path": "skills/productivity/writing-for-agents",
+  "skill_name": "writing-for-agents",
+  "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

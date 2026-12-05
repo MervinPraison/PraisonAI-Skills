@@ -1,0 +1,12 @@
+{
+  "id": "prd",
+  "title": "Product Requirements Document",
+  "description": "Turn product context into a PRD with outcomes, risks, and measurable acceptance criteria.",
+  "repository": "github/awesome-copilot",
+  "path": "skills/prd",
+  "skill_name": "prd",
+  "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

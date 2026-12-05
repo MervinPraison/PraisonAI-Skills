@@ -1,0 +1,12 @@
+{
+  "id": "brand-guidelines",
+  "title": "Anthropic Brand Guidelines",
+  "description": "Apply Anthropic's published colors and typography when preparing materials that call for its brand style.",
+  "repository": "anthropics/skills",
+  "path": "skills/brand-guidelines",
+  "skill_name": "brand-guidelines",
+  "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "branch": "main",
+  "license": "Apache-2.0",
+  "license_path": "skills/brand-guidelines/LICENSE.txt"
+}

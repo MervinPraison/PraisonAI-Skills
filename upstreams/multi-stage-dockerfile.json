@@ -1,0 +1,12 @@
+{
+  "id": "multi-stage-dockerfile",
+  "title": "Multi-Stage Dockerfile",
+  "description": "Design a multi-stage Dockerfile around a project's runtime, build dependencies, and image size.",
+  "repository": "github/awesome-copilot",
+  "path": "skills/multi-stage-dockerfile",
+  "skill_name": "multi-stage-dockerfile",
+  "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "directory-build-organization",
+  "title": "Organize MSBuild Configuration",
+  "description": "Organize shared .NET build settings with Directory.Build.props and Directory.Build.targets.",
+  "repository": "dotnet/skills",
+  "path": "plugins/dotnet-msbuild/skills/directory-build-organization",
+  "skill_name": "directory-build-organization",
+  "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

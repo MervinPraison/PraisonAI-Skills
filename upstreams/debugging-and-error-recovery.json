@@ -1,0 +1,12 @@
+{
+  "id": "debugging-and-error-recovery",
+  "title": "Debugging and Error Recovery",
+  "description": "Reproduce unexpected behavior, test a cause, and verify a small fix using the project's checks.",
+  "repository": "addyosmani/agent-skills",
+  "path": "skills/debugging-and-error-recovery",
+  "skill_name": "debugging-and-error-recovery",
+  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

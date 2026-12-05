@@ -1,0 +1,12 @@
+{
+  "id": "react-native-skills",
+  "title": "Vercel React Native Skills",
+  "description": "Review React Native and Expo projects for list performance, animation, UI patterns, and native integration.",
+  "repository": "vercel-labs/agent-skills",
+  "path": "skills/react-native-skills",
+  "skill_name": "vercel-react-native-skills",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "README.md"
+}

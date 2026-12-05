@@ -4,7 +4,7 @@ A skill is a small folder that teaches an AI assistant how to do a job. Its `SKI
 
 ## Find an upstream skill
 
-Browse the [upstream references](upstreams/) to find skills for writing docs, reviewing code, checking test results, drafting internal updates, and working with React. Each record identifies the original publisher, the exact skill to review, and its pinned revision. Use the [upstream skills guide](docs/upstream-skills.md) to check for changes, stage a selected folder, and install it in your assistant.
+Browse the [upstream references](upstreams/) for skills covering product planning, writing, design, web and mobile development, testing, databases, and .NET. Each record identifies the original publisher, the exact skill to review, and its pinned revision. From this checkout, run `python -m tools.references list --search postgres` to find matching skills. The [upstream skills guide](docs/upstream-skills.md) explains how to review a skill and install it in your assistant.
 
 ## PraisonAI starters
 

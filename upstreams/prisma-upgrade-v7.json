@@ -1,0 +1,12 @@
+{
+  "id": "prisma-upgrade-v7",
+  "title": "Upgrade Prisma ORM 6 to 7",
+  "description": "Plan a Prisma ORM 6 to 7 migration, including generator changes, driver adapters, and configuration.",
+  "repository": "prisma/skills",
+  "path": "prisma-upgrade-v7",
+  "skill_name": "prisma-upgrade-v7",
+  "commit": "8bc720f16102b3acce16e789c027f19b26492e87",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

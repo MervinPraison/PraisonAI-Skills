@@ -1,0 +1,12 @@
+{
+  "id": "animation-performance",
+  "title": "Web Animation Performance",
+  "description": "Diagnose dropped frames and choose animation properties and techniques that fit the browser's frame budget.",
+  "repository": "emilkowalski/skills",
+  "path": "skills/animation-performance",
+  "skill_name": "animation-performance",
+  "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

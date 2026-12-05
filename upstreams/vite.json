@@ -1,0 +1,12 @@
+{
+  "id": "vite",
+  "title": "Vite",
+  "description": "Use Anthony Fu's Vite guidance on build configuration, plugins, server-side rendering, and Rolldown migration.",
+  "repository": "antfu/skills",
+  "path": "skills/vite",
+  "skill_name": "vite",
+  "commit": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE.md"
+}

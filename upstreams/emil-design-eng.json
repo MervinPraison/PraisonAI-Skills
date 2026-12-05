@@ -1,0 +1,12 @@
+{
+  "id": "emil-design-eng",
+  "title": "Emil Kowalski's Design Engineering",
+  "description": "Review interaction polish in web components, from tooltip timing and popover placement to motion.",
+  "repository": "emilkowalski/skills",
+  "path": "skills/emil-design-eng",
+  "skill_name": "emil-design-eng",
+  "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

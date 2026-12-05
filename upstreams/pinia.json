@@ -1,0 +1,12 @@
+{
+  "id": "pinia",
+  "title": "Pinia",
+  "description": "Design Pinia stores and test their actions, getters, and state in Vue projects.",
+  "repository": "antfu/skills",
+  "path": "skills/pinia",
+  "skill_name": "pinia",
+  "commit": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE.md"
+}

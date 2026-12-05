@@ -154,6 +154,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     browse = commands.add_parser("list", help="list locally recorded references")
     browse.add_argument("--json", action="store_true", help="print the machine-readable index")
+    browse.add_argument("--search", metavar="TEXT", help="filter by skill name, publisher, or description")
     commands.add_parser("show", help="show an exact source pin").add_argument("id")
     tracking = commands.add_parser("status", help="check upstream tracking branches")
     selection = tracking.add_mutually_exclusive_group(required=True)
@@ -173,6 +174,14 @@ def main():
     try:
         records = load_references(ROOT)
         if args.command == "list":
+            if args.search:
+                query = args.search.strip().casefold()
+                records = {
+                    key: record for key, record in records.items()
+                    if any(query in record[field].casefold() for field in (
+                        "id", "skill_name", "title", "description", "repository",
+                    ))
+                }
             if args.json:
                 print(reference_index(records).decode("utf-8"), end="")
             else:

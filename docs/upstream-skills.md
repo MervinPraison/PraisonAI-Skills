@@ -8,12 +8,13 @@ Run these commands from the PraisonAI Skills repository after installing `requir
 
 ```sh
 python -m tools.references list
+python -m tools.references list --search postgres
 python -m tools.references show documentation-writer
 python -m tools.references status documentation-writer
 python -m tools.references stage documentation-writer --output ../review-skills
 ```
 
-`list` and `show` read the local catalog. `status` and `stage` contact GitHub. `status` compares the selected directory and license evidence with the tracking branch. `current` means those files match. `update-available` gives you a `latest_commit` to review. `unavailable` can mean Git could not reach the source or the branch, skill, or license evidence is missing. Check the reason and retry before retiring an entry. Run `python -m tools.references status --all` to check the whole catalog in one pass. The command shares fetches across records from the same repository, writes JSON, and exits with code 1 if any reference is unavailable. Status checks leave pins and installed copies intact.
+`list` and `show` read the local catalog. Use `list --search` to match a skill name, publisher, or description. `status` and `stage` contact GitHub. `status` compares the selected directory and license evidence with the tracking branch. `current` means those files match. `update-available` gives you a `latest_commit` to review. `unavailable` can mean Git could not reach the source or the branch, skill, or license evidence is missing. Check the reason and retry before retiring an entry. Run `python -m tools.references status --all` to check the whole catalog in one pass. The command shares fetches across records from the same repository, writes JSON, and exits with code 1 if any reference is unavailable. Status checks leave pins and installed copies intact.
 
 `stage` copies the pinned skill folder byte for byte into `../review-skills/documentation-writer/`. It requires portable frontmatter and local links that resolve within the selected folder from `SKILL.md`. It rejects executable files, script directories, and host-specific directives such as tool grants, hooks, and dependency installers. Read the instructions and supporting files before installing. They can still ask the assistant to run commands when you use the skill. Git fetches a shallow repository snapshot. The file and size limits apply to the selected staged folder.
 

@@ -1,0 +1,12 @@
+{
+  "id": "supabase-postgres-best-practices",
+  "title": "Supabase Postgres Best Practices",
+  "description": "Review Postgres schema, query plans, indexes, connection settings, and row-level security policies.",
+  "repository": "supabase/agent-skills",
+  "path": "skills/supabase-postgres-best-practices",
+  "skill_name": "supabase-postgres-best-practices",
+  "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "react-composition-patterns",
+  "title": "Vercel React Composition Patterns",
+  "description": "Design React component APIs with focused variants, composition, and shared state.",
+  "repository": "vercel-labs/agent-skills",
+  "path": "skills/composition-patterns",
+  "skill_name": "vercel-composition-patterns",
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "README.md"
+}

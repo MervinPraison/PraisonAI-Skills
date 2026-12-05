@@ -1,0 +1,12 @@
+{
+  "id": "observability-and-instrumentation",
+  "title": "Observability and Instrumentation",
+  "description": "Choose application signals and use logs, metrics, and tracing to support diagnosis and operations.",
+  "repository": "addyosmani/agent-skills",
+  "path": "skills/observability-and-instrumentation",
+  "skill_name": "observability-and-instrumentation",
+  "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

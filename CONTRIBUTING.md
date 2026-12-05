@@ -24,6 +24,8 @@ Build outside the source tree. If you remove or rename a skill, use a fresh outp
 
 Copy one record in `upstreams/` and give it its own ID. Use the original publisher's public GitHub repository, exact skill directory, declared skill name, full reviewed commit, tracking branch, and pinned license evidence. Verify that the commit appears in the publisher's branch history or a release tag. A fork, mirror, or popularity listing can help find a skill. Follow it back to the publisher before adding it.
 
+Use a title people can recognize and a short description that says what the skill helps them do. The offline search matches both fields and the publisher. Name a specific framework or major version when the source guidance depends on it.
+
 Review `SKILL.md`, supporting files, license and notices at that commit. Keep dependencies within the selected folder or document requirements such as a project's test runner. If the workflow needs executable helpers, host-specific directives, or moving downloads, hold it for separate review. Stage the record into `../review-skills` and check native discovery on at least one supported host. Run the same offline checks as for a first-party skill. The build writes the reference metadata into `dist/references.json`.
 
 Run `python -m tools.references status --all` when reviewing updates. For `update-available`, inspect the proposed source and license changes, set `commit` to the reviewed `latest_commit` in a local working tree, and stage it in a fresh review directory before committing. Old pins stay in Git history. If a reference becomes unavailable, verify the publisher's branch, release history, and license evidence before redirecting or retiring it. See the [upstream skills guide](docs/upstream-skills.md).

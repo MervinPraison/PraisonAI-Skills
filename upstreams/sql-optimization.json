@@ -1,0 +1,12 @@
+{
+  "id": "sql-optimization",
+  "title": "SQL Optimization",
+  "description": "Review a SQL query and its execution plan for useful indexes, efficient joins, and bottlenecks.",
+  "repository": "github/awesome-copilot",
+  "path": "skills/sql-optimization",
+  "skill_name": "sql-optimization",
+  "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

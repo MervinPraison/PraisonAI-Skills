@@ -1,0 +1,12 @@
+{
+  "id": "dotnet-webapi",
+  "title": "ASP.NET Core Web API",
+  "description": "Build or review an ASP.NET Core web API using its routing, validation, and response conventions.",
+  "repository": "dotnet/skills",
+  "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+  "skill_name": "dotnet-webapi",
+  "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

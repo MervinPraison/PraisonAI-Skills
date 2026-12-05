@@ -1,0 +1,12 @@
+{
+  "id": "prisma-client-api",
+  "title": "Prisma Client API",
+  "description": "Look up Prisma Client queries, filters, model operations, and transactions for compatible ORM versions.",
+  "repository": "prisma/skills",
+  "path": "prisma-client-api",
+  "skill_name": "prisma-client-api",
+  "commit": "8bc720f16102b3acce16e789c027f19b26492e87",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE"
+}

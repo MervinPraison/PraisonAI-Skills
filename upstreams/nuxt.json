@@ -1,0 +1,12 @@
+{
+  "id": "nuxt",
+  "title": "Nuxt",
+  "description": "Use Anthony Fu's Nuxt 5 guidance on routing, rendering, configuration, and server-side data fetching.",
+  "repository": "antfu/skills",
+  "path": "skills/nuxt",
+  "skill_name": "nuxt",
+  "commit": "891e3274dce6202665d6ad8bf5c5e629c102f31f",
+  "branch": "main",
+  "license": "MIT",
+  "license_path": "LICENSE.md"
+}

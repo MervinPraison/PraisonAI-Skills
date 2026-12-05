@@ -156,6 +156,20 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual((code, stdout), (1, ""))
         self.assertIn("Use stage", stderr)
 
+    def test_list_search_filters_text_and_json_offline(self):
+        self.write(self.record)
+        other = {**self.record, "id": "draft-docs", "title": "Draft docs",
+                 "description": "Draft project documentation", "path": "skills/draft-docs"}
+        self.write(other)
+        with patch.dict(sys.modules, {"tools.upstream": None}):
+            self.assertEqual(self.cli("list", "--search", " DOCUMENTATION "), (0, "draft-docs\tDraft docs\n", ""))
+            code, stdout, stderr = self.cli("list", "--search", "EXAMPLE-ORG", "--json")
+            self.assertEqual((code, stderr), (0, ""))
+            self.assertEqual(json.loads(stdout)["references"], [
+                references.with_links(other), references.with_links(self.record),
+            ])
+            self.assertEqual(self.cli("list", "--search", "missing"), (0, "", ""))
+
     def test_online_commands_delegate_the_exact_record_and_output(self):
         self.write(self.record)
         output = self.root / "review folder"

@@ -3,7 +3,7 @@ import json
 import os
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -41,6 +41,23 @@ class SkillsTests(unittest.TestCase):
                     with ZipFile(path) as archive:
                         self.assertIn("SKILL.md", archive.namelist())
                         self.assertIn("LICENSE", archive.namelist())
+
+    def test_archive_member_order_uses_case_sensitive_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "skills" / "sample"
+            self.write_skill(folder, "See [notes](references/notes.md).")
+            (folder / "references").mkdir()
+            (folder / "references" / "notes.md").write_text("Reference text.\n", encoding="utf-8")
+            (root / "LICENSE").write_text("Sample license.\n", encoding="utf-8")
+
+            def windows_order(left, right):
+                return PureWindowsPath(str(left)) < PureWindowsPath(str(right))
+
+            with patch.object(type(folder), "__lt__", windows_order):
+                build(root, root / "dist")
+            with ZipFile(root / "dist" / "sample.zip") as archive:
+                self.assertEqual(archive.namelist(), ["SKILL.md", "references/notes.md", "LICENSE"])
 
     def test_invalid_skill_cannot_start_a_build(self):
         with tempfile.TemporaryDirectory() as directory:

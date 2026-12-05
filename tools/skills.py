@@ -78,7 +78,7 @@ def check_skill(folder):
 
     seen = set()
     members = {}
-    for path in sorted(folder.rglob("*")):
+    for path in sorted(folder.rglob("*"), key=lambda member: member.relative_to(folder).parts):
         check_filename(path)
         relative = path.relative_to(folder).as_posix()
         if path.is_symlink() or relative.casefold() in seen:
